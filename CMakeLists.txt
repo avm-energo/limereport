@@ -7,15 +7,9 @@ set(LIMEREPORT_VERSION_MINOR 7)
 set(LIMEREPORT_VERSION_RELEASE 14)
 
 option(ENABLE_ZINT "Enable libzint build for barcode support" OFF)
-option(LIMEREPORT_STATIC "Build LimeReport as static library" OFF)
 option(LIMEREPORT_DEMO "Build LimeReport demos" OFF)
-option(USE_QT6 "Use Qt6" OFF)
 
-if(USE_QT6)
-    find_package(QT NAMES Qt6)
-else()
-    find_package(QT NAMES Qt5)
-endif(USE_QT6)
+find_package(QT NAMES Qt6 Qt5)
 find_package(
   Qt${QT_VERSION_MAJOR}
   COMPONENTS Core Widgets Sql Network Xml Svg Qml PrintSupport REQUIRED
@@ -25,10 +19,6 @@ find_package(
   Qt${QT_VERSION_MAJOR}
   COMPONENTS UiTools
   )
-# Old Qt does not provide QT_VERSION_MAJOR
-if (NOT QT_VERSION_MAJOR)
-    string(SUBSTRING ${QT_VERSION} 0 1 QT_VERSION_MAJOR)
-endif()
 
 message(STATUS "Qt version: ${QT_VERSION_MAJOR}")
 if (Qt${QT_VERSION_MAJOR}Widgets_FOUND)
@@ -359,16 +349,14 @@ set(GLOBAL_HEADERS
     ${CMAKE_CURRENT_BINARY_DIR}/config.h
     )
 
-set(PROJECT_NAME ${PROJECT_NAME}-qt${QT_VERSION_MAJOR})
-
-if (LIMEREPORT_STATIC)
-    message(STATUS "STATIC LIBRARY")
-    add_library(${PROJECT_NAME} STATIC  ${EXTRA_FILES} ${LIMEREPORT_SOURCES})
-    target_compile_definitions( ${PROJECT_NAME} PUBLIC -DHAVE_STATIC_BUILD)
-else()
+if (BUILD_SHARED_LIBS)
     add_library(${PROJECT_NAME} SHARED  ${EXTRA_FILES} ${LIMEREPORT_SOURCES})
     target_compile_definitions( ${PROJECT_NAME} PRIVATE -DLIMEREPORT_EXPORTS)
     target_compile_definitions( ${PROJECT_NAME} INTERFACE -DLIMEREPORT_IMPORTS)
+else()
+    message(STATUS "STATIC LIBRARY")
+    add_library(${PROJECT_NAME} STATIC  ${EXTRA_FILES} ${LIMEREPORT_SOURCES})
+    target_compile_definitions( ${PROJECT_NAME} PUBLIC -DHAVE_STATIC_BUILD)
 endif()
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC -DCMAKE_CONFIG)

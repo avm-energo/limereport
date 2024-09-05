@@ -5,7 +5,6 @@
 #include <QDebug>
 #include <QMouseEvent>
 #include "lrbasedesignintf.h"
-#include "lrbordereditor.h"
 
 namespace LimeReport{
 
@@ -42,8 +41,8 @@ BorderFrameEditor::BorderFrameEditor(QWidget *parent)
     QRectF bR = io->sceneBoundingRect();
     io->setPos( scene->sceneRect().center().x() - bR.width()/2, scene->sceneRect().center().y() - bR.height()/2 );
     connect(
-        this, SIGNAL(borderSideClicked(LimeReport::BaseDesignIntf::BorderSide, bool)),
-        this, SLOT(slotBorderSideClicked(LimeReport::BaseDesignIntf::BorderSide, bool))
+        this, &BorderFrameEditor::borderSideClicked,
+        this, &BorderFrameEditor::slotBorderSideClicked
     );
 
 }
@@ -99,16 +98,16 @@ void BorderFrameEditor::unSetAllLines()
 
 void BorderFrameEditor::mousePressEvent(QMouseEvent *event)
 {
-    if (event->x() >= 10 && event->y() <30)
+    if (event->position().x() >= 10 && event->position().y() <30)
         emit borderSideClicked(BaseDesignIntf::BorderSide::TopLine, !topLine);
 
-    if ((event->x() >= 10 && event->x() < 30) && (event->y() > 10))
+    if ((event->position().x() >= 10 && event->position().x() < 30) && (event->position().y() > 10))
         emit borderSideClicked(BaseDesignIntf::BorderSide::LeftLine, !leftLine);
 
-    if (event->x() >= 10 && (event->y() >80 && event->y() < rect().bottom()))
+    if (event->position().x() >= 10 && (event->position().y() >80 && event->position().y() < rect().bottom()))
         emit borderSideClicked(BaseDesignIntf::BorderSide::BottomLine, !bottomLine);
 
-    if ((event->x() >= 130 && event->x() < rect().width()) && event->y() > 10)
+    if ((event->position().x() >= 130 && event->position().x() < rect().width()) && event->position().y() > 10)
         emit borderSideClicked(BaseDesignIntf::BorderSide::RightLine, !rightLine);
 }
 
@@ -151,7 +150,8 @@ void BorderFrameEditor::slotBorderSideClicked(BaseDesignIntf::BorderSide side, b
             if(rightLine) scene->removeItem(rightLine);
             rightLine = NULL;
         }
-
+    default:
+        break;
     }
     updateBorders();
 }
@@ -167,6 +167,8 @@ QGraphicsLineItem *BorderFrameEditor::createSideLine(LimeReport::BaseDesignIntf:
         return scene->addLine(QLineF(rect().width() - 10, 10 ,rect().width() - 10, rect().height() - 10), m_pen);
     case BaseDesignIntf::BorderSide::BottomLine:
         return scene->addLine(QLineF(10, rect().bottom() - 10, rect().width() - 10, rect().bottom() - 10), m_pen);
+    default:
+        return nullptr;
     }
 }
 

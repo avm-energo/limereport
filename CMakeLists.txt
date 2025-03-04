@@ -17,6 +17,11 @@ if (ENABLE_DIALOG_DESIGNER AND NOT HAVE_UI_LOADER)
 endif()
 
 
+if (ENABLE_DIALOG_DESIGNER AND NOT HAVE_UI_LOADER)
+    message(FATAL_ERROR "You need to enable HAVE_UI_LOADER")
+endif()
+
+
 find_package(
   Qt${QT_VERSION_MAJOR}
   COMPONENTS Core Widgets Sql Network Xml Svg Qml PrintSupport REQUIRED)
@@ -31,6 +36,14 @@ if(ENABLE_DIALOG_DESIGNER)
     if(USE_QT6)
         if(ENABLE_DIALOG_DESIGNER)
             find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Designer DesignerComponentsPrivate REQUIRED)
+        endif()
+    else()
+        if(ENABLE_DIALOG_DESIGNER)
+             find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Designer DesignerComponents REQUIRED)
+         endif()
+    endif(USE_QT6)
+ endif()
+
         endif()
     else()
         if(ENABLE_DIALOG_DESIGNER)

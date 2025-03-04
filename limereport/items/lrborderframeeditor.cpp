@@ -2,6 +2,7 @@
 #include "ui_lrborderframeeditor.h"
 
 #include "lrbasedesignintf.h"
+#include "lrbordereditor.h"
 
 #include <QDebug>
 #include <QGraphicsLineItem>

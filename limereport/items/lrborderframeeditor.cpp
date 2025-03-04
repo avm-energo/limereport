@@ -1,56 +1,55 @@
 #include "lrborderframeeditor.h"
 #include "ui_lrborderframeeditor.h"
-#include <QPainter>
-#include <QGraphicsLineItem>
-#include <QDebug>
-#include <QMouseEvent>
+
 #include "lrbasedesignintf.h"
 
-namespace LimeReport{
+#include <QDebug>
+#include <QGraphicsLineItem>
+#include <QMouseEvent>
+#include <QPainter>
 
-BorderFrameEditor::BorderFrameEditor(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::BorderFrameEditor)
+namespace LimeReport {
+
+BorderFrameEditor::BorderFrameEditor(QWidget* parent):
+    QWidget(parent),
+    ui(new Ui::BorderFrameEditor)
 {
     ui->setupUi(this);
     scene = new QGraphicsScene(ui->graphicsView);
 
     QRect vRect = rect();
 
-    //Draw corder lines
-    //topLeft
+    // Draw corder lines
+    // topLeft
     scene->addLine(10, 5, 10, 10, QPen(Qt::gray));
     scene->addLine(5, 10, 10, 10, QPen(Qt::gray));
-    //bottomLeft
-    scene->addLine(10,vRect.bottom() -5, 10, vRect.bottom()-10, QPen(Qt::gray));
-    scene->addLine(5,vRect.bottom()-10, 10, vRect.bottom()-10, QPen(Qt::gray));
-    //bottomRight
-    scene->addLine(vRect.right() - 10, vRect.bottom() - 5, vRect.right()- 10, vRect.bottom() - 10, QPen(Qt::gray));
-    scene->addLine(vRect.right() - 5, vRect.bottom() - 10, vRect.right() - 10, vRect.bottom() - 10, QPen(Qt::gray));
-    //topRight
+    // bottomLeft
+    scene->addLine(10, vRect.bottom() - 5, 10, vRect.bottom() - 10, QPen(Qt::gray));
+    scene->addLine(5, vRect.bottom() - 10, 10, vRect.bottom() - 10, QPen(Qt::gray));
+    // bottomRight
+    scene->addLine(vRect.right() - 10, vRect.bottom() - 5, vRect.right() - 10, vRect.bottom() - 10,
+                   QPen(Qt::gray));
+    scene->addLine(vRect.right() - 5, vRect.bottom() - 10, vRect.right() - 10, vRect.bottom() - 10,
+                   QPen(Qt::gray));
+    // topRight
     scene->addLine(vRect.width() - 10, 5, vRect.width() - 10, 10, QPen(Qt::gray));
     scene->addLine(vRect.width() - 5, 10, vRect.width() - 10, 10, QPen(Qt::gray));
     scene->setSceneRect(vRect);
     ui->graphicsView->setScene(scene);
-    QGraphicsSimpleTextItem * io = new QGraphicsSimpleTextItem();
+    QGraphicsSimpleTextItem* io = new QGraphicsSimpleTextItem();
     io->setAcceptedMouseButtons(Qt::LeftButton);
     io->setPos(scene->sceneRect().center());
     io->setText(tr("Text"));
     scene->addItem(io);
 
     QRectF bR = io->sceneBoundingRect();
-    io->setPos( scene->sceneRect().center().x() - bR.width()/2, scene->sceneRect().center().y() - bR.height()/2 );
-    connect(
+    io->setPos(scene->sceneRect().center().x() - bR.width() / 2,
+               scene->sceneRect().center().y() - bR.height() / 2);
         this, &BorderFrameEditor::borderSideClicked,
         this, &BorderFrameEditor::slotBorderSideClicked
-    );
-
 }
 
-BorderFrameEditor::~BorderFrameEditor()
-{
-    delete ui;
-}
+BorderFrameEditor::~BorderFrameEditor() { delete ui; }
 
 void BorderFrameEditor::setPen(QPen pen)
 {
@@ -58,10 +57,7 @@ void BorderFrameEditor::setPen(QPen pen)
     updateBorders();
 }
 
-QPen BorderFrameEditor::pen()
-{
-    return m_pen;
-}
+QPen BorderFrameEditor::pen() { return m_pen; }
 
 void BorderFrameEditor::setAllLines()
 {
@@ -77,26 +73,25 @@ void BorderFrameEditor::setAllLines()
 
 void BorderFrameEditor::unSetAllLines()
 {
-    if (topLine){
+    if (topLine) {
         scene->removeItem(topLine);
         topLine = NULL;
     }
-    if (leftLine){
+    if (leftLine) {
         scene->removeItem(leftLine);
         leftLine = NULL;
     }
-    if (bottomLine){
+    if (bottomLine) {
         scene->removeItem(bottomLine);
         bottomLine = NULL;
     }
-    if (rightLine){
+    if (rightLine) {
         scene->removeItem(rightLine);
         rightLine = NULL;
     }
-
 }
 
-void BorderFrameEditor::mousePressEvent(QMouseEvent *event)
+void BorderFrameEditor::mousePressEvent(QMouseEvent* event)
 {
     if (event->position().x() >= 10 && event->position().y() <30)
         emit borderSideClicked(BaseDesignIntf::BorderSide::TopLine, !topLine);
@@ -114,40 +109,48 @@ void BorderFrameEditor::mousePressEvent(QMouseEvent *event)
 void BorderFrameEditor::slotBorderSideClicked(BaseDesignIntf::BorderSide side, bool show)
 {
 
-    switch(side){
+    switch (side) {
 
     case BaseDesignIntf::BorderSide::TopLine:
-        if (show){
-            if (!topLine) topLine = createSideLine(side);
+        if (show) {
+            if (!topLine)
+                topLine = createSideLine(side);
         } else {
-            if (topLine) scene->removeItem(topLine);
+            if (topLine)
+                scene->removeItem(topLine);
             topLine = NULL;
         }
         break;
 
     case BaseDesignIntf::LeftLine:
-        if (show){
-            if (!leftLine) leftLine = createSideLine(side);
+        if (show) {
+            if (!leftLine)
+                leftLine = createSideLine(side);
         } else {
-            if (leftLine) scene->removeItem(leftLine);
+            if (leftLine)
+                scene->removeItem(leftLine);
             leftLine = NULL;
         }
         break;
 
     case BaseDesignIntf::BottomLine:
-        if (show){
-            if (!bottomLine) bottomLine = createSideLine(side);
+        if (show) {
+            if (!bottomLine)
+                bottomLine = createSideLine(side);
         } else {
-            if (bottomLine) scene->removeItem(bottomLine);
+            if (bottomLine)
+                scene->removeItem(bottomLine);
             bottomLine = NULL;
         }
         break;
 
     case BaseDesignIntf::RightLine:
-        if (show){
-            if (!rightLine) rightLine = createSideLine(side);
+        if (show) {
+            if (!rightLine)
+                rightLine = createSideLine(side);
         } else {
-            if(rightLine) scene->removeItem(rightLine);
+            if (rightLine)
+                scene->removeItem(rightLine);
             rightLine = NULL;
         }
     default:
@@ -156,17 +159,19 @@ void BorderFrameEditor::slotBorderSideClicked(BaseDesignIntf::BorderSide side, b
     updateBorders();
 }
 
-QGraphicsLineItem *BorderFrameEditor::createSideLine(LimeReport::BaseDesignIntf::BorderSide side)
+QGraphicsLineItem* BorderFrameEditor::createSideLine(LimeReport::BaseDesignIntf::BorderSide side)
 {
-    switch(side){
+    switch (side) {
     case BaseDesignIntf::BorderSide::TopLine:
         return scene->addLine(QLineF(10, 10, rect().width() - 10, 10), m_pen);
     case BaseDesignIntf::BorderSide::LeftLine:
         return scene->addLine(QLineF(10, 10, 10, rect().height() - 10), m_pen);
     case BaseDesignIntf::BorderSide::RightLine:
-        return scene->addLine(QLineF(rect().width() - 10, 10 ,rect().width() - 10, rect().height() - 10), m_pen);
+        return scene->addLine(
+            QLineF(rect().width() - 10, 10, rect().width() - 10, rect().height() - 10), m_pen);
     case BaseDesignIntf::BorderSide::BottomLine:
-        return scene->addLine(QLineF(10, rect().bottom() - 10, rect().width() - 10, rect().bottom() - 10), m_pen);
+        return scene->addLine(
+            QLineF(10, rect().bottom() - 10, rect().width() - 10, rect().bottom() - 10), m_pen);
     default:
         return nullptr;
     }
@@ -174,10 +179,14 @@ QGraphicsLineItem *BorderFrameEditor::createSideLine(LimeReport::BaseDesignIntf:
 
 void BorderFrameEditor::updateBorders()
 {
-    if (topLine) topLine->setPen(m_pen);
-    if (leftLine) leftLine->setPen(m_pen);
-    if (bottomLine) bottomLine->setPen(m_pen);
-    if (rightLine) rightLine->setPen(m_pen);
+    if (topLine)
+        topLine->setPen(m_pen);
+    if (leftLine)
+        leftLine->setPen(m_pen);
+    if (bottomLine)
+        bottomLine->setPen(m_pen);
+    if (rightLine)
+        rightLine->setPen(m_pen);
 }
 
-} //namespace LimeReport
+} // namespace LimeReport

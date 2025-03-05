@@ -46,8 +46,8 @@ BorderFrameEditor::BorderFrameEditor(QWidget* parent):
     QRectF bR = io->sceneBoundingRect();
     io->setPos(scene->sceneRect().center().x() - bR.width() / 2,
                scene->sceneRect().center().y() - bR.height() / 2);
-        this, &BorderFrameEditor::borderSideClicked,
-        this, &BorderFrameEditor::slotBorderSideClicked
+    connect(this, &BorderFrameEditor::borderSideClicked, this,
+            &BorderFrameEditor::slotBorderSideClicked);
 }
 
 BorderFrameEditor::~BorderFrameEditor() { delete ui; }
@@ -94,16 +94,18 @@ void BorderFrameEditor::unSetAllLines()
 
 void BorderFrameEditor::mousePressEvent(QMouseEvent* event)
 {
-    if (event->position().x() >= 10 && event->position().y() <30)
+    if (event->position().x() >= 10 && event->position().y() < 30)
         emit borderSideClicked(BaseDesignIntf::BorderSide::TopLine, !topLine);
 
     if ((event->position().x() >= 10 && event->position().x() < 30) && (event->position().y() > 10))
         emit borderSideClicked(BaseDesignIntf::BorderSide::LeftLine, !leftLine);
 
-    if (event->position().x() >= 10 && (event->position().y() >80 && event->position().y() < rect().bottom()))
+    if (event->position().x() >= 10
+        && (event->position().y() > 80 && event->position().y() < rect().bottom()))
         emit borderSideClicked(BaseDesignIntf::BorderSide::BottomLine, !bottomLine);
 
-    if ((event->position().x() >= 130 && event->position().x() < rect().width()) && event->position().y() > 10)
+    if ((event->position().x() >= 130 && event->position().x() < rect().width())
+        && event->position().y() > 10)
         emit borderSideClicked(BaseDesignIntf::BorderSide::RightLine, !rightLine);
 }
 

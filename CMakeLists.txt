@@ -12,15 +12,10 @@ option(ENABLE_DIALOG_DESIGNER "Enable dialog designer" OFF)
 option(HAVE_UI_LOADER "Enable ui loader" OFF)
 
 find_package(QT NAMES Qt6 Qt5)
-if (ENABLE_DIALOG_DESIGNER AND NOT HAVE_UI_LOADER)
-    message(FATAL_ERROR "You need to enable HAVE_UI_LOADER")
-endif()
-
 
 if (ENABLE_DIALOG_DESIGNER AND NOT HAVE_UI_LOADER)
     message(FATAL_ERROR "You need to enable HAVE_UI_LOADER")
 endif()
-
 
 find_package(
   Qt${QT_VERSION_MAJOR}
@@ -32,8 +27,13 @@ if(HAVE_UI_LOADER)
        COMPONENTS UiTools REQUIRED)
  endif()
 
+ # Old Qt does not provide QT_VERSION_MAJOR
+ if (NOT QT_VERSION_MAJOR)
+     string(SUBSTRING ${QT_VERSION} 0 1 QT_VERSION_MAJOR)
+ endif()
+
 if(ENABLE_DIALOG_DESIGNER)
-    if(USE_QT6)
+    if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         if(ENABLE_DIALOG_DESIGNER)
             find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Designer DesignerComponentsPrivate REQUIRED)
         endif()
@@ -41,25 +41,10 @@ if(ENABLE_DIALOG_DESIGNER)
         if(ENABLE_DIALOG_DESIGNER)
              find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Designer DesignerComponents REQUIRED)
          endif()
-    endif(USE_QT6)
- endif()
-
-        endif()
-    else()
-        if(ENABLE_DIALOG_DESIGNER)
-             find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Designer DesignerComponents REQUIRED)
-         endif()
-    endif(USE_QT6)
- endif()
-
+    endif()
+endif()
 
 message(STATUS "Qt version: ${QT_VERSION_MAJOR}")
-if (Qt${QT_VERSION_MAJOR}Widgets_FOUND)
-    message(STATUS "QtGui found")
-endif()
-if (Qt${QT_VERSION_MAJOR}Widgets_FOUND)
-    message(STATUS "QtWidgets found")
-endif()
 
 add_subdirectory(3rdparty)
 
@@ -377,10 +362,10 @@ if (ENABLE_ZINT)
     list(APPEND LIMEREPORT_SOURCES ${PROJECT_NAME}/items/lrbarcodeitem.h)
 endif(ENABLE_ZINT)
 
-if (LIMEREPORT_STATIC)
+if (NOT BUILD_SHARED_LIBS)
     list(APPEND LIMEREPORT_SOURCES ${PROJECT_NAME}/lrfactoryinitializer.cpp)
     list(APPEND LIMEREPORT_SOURCES ${PROJECT_NAME}/lrfactoryinitializer.h)
-endif(LIMEREPORT_STATIC)
+endif()
 
 
 set(EXTRA_FILES
@@ -436,7 +421,7 @@ if(ENABLE_DIALOG_DESIGNER)
             Qt${QT_VERSION_MAJOR}::DesignerComponents)
     endif()
 
-    if(${QT_VERSION_MAJOR} STREQUAL 6)
+    if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         target_link_libraries( ${PROJECT_NAME} PUBLIC
             Qt${QT_VERSION_MAJOR}::Designer
             Qt${QT_VERSION_MAJOR}::DesignerComponentsPrivate)

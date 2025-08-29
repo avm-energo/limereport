@@ -100,6 +100,8 @@ void BorderEditor::checkToolButtons(LimeReport::BaseDesignIntf::BorderSide side,
     case BaseDesignIntf::BorderSide::RightLine:
         ui->rightLine->setChecked(check);
         break;
+    default:
+        break;
     }
 }
 

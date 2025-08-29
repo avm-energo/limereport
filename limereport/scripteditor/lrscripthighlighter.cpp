@@ -222,6 +222,8 @@ void ScriptHighlighter::highlightBlock(const QString& text)
                     setFormat(i - (buffer.length() - 1), buffer.length(), m_formats[StringFormat]);
                     buffer.clear();
                     break;
+                default:
+                    break;
                 }
             default:
                 break;

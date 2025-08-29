@@ -216,12 +216,7 @@ void ScriptEngineModel::updateModel()
     endResetModel();
 }
 
-ScriptEngineManager::~ScriptEngineManager()
-{
-    delete m_model;
-    m_model = 0;
-    delete m_scriptEngine;
-}
+ScriptEngineManager::~ScriptEngineManager() { }
 
 bool ScriptEngineManager::isFunctionExists(const QString& functionName) const
 {
@@ -1163,7 +1158,7 @@ bool ScriptEngineManager::createColumnCount()
 
 ScriptEngineManager::ScriptEngineManager(): m_model(0), m_context(0), m_dataManager(0)
 {
-    m_scriptEngine = new ScriptEngineType;
+    m_scriptEngine = new ScriptEngineType(this);
     m_functionManager = new ScriptFunctionsManager(this);
     m_functionManager->setScriptEngineManager(this);
 #ifdef USE_QTSCRIPTENGINE

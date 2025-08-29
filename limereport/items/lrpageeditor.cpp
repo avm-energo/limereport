@@ -109,6 +109,9 @@ void PageEditor::on_buttonBox_clicked(QAbstractButton* button)
     case QDialogButtonBox::AcceptRole:
         applyChanges();
         accept();
+        break;
+    default:
+        break;
     }
 }
 

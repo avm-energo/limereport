@@ -65,11 +65,11 @@ public:
 #endif
 
     ImageItem(QObject* owner, QGraphicsItem* parent);
-    void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget);
+    void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override;
     void setImage(QImage value);
     QImage image() const;
-    void setResourcePath(const QString& value);
-    QString resourcePath() const;
+    void setResourcePath(const QString& value) override;
+    QString resourcePath() const override;
     QString datasource() const;
     void setDatasource(const QString& datasource);
     QString field() const;
@@ -85,12 +85,12 @@ public:
     void setCenter(bool center);
     Format format() const;
     void setFormat(Format format);
-    qreal minHeight() const;
+    qreal minHeight() const override;
 
     QString variable() { return m_variable; }
     void setVariable(const QString& variable);
 
-    void setExternalPainter(IExternalPainter* externalPainter)
+    void setExternalPainter(IExternalPainter* externalPainter) override
     {
         m_externalPainter = externalPainter;
     }
@@ -98,20 +98,20 @@ public:
     bool useExternalPainter() const;
     void setUseExternalPainter(bool value);
 
-    QWidget* defaultEditor();
+    QWidget* defaultEditor() override;
 
-    QByteArray imageAsByteArray() const;
-    void setImageAsByteArray(QByteArray image);
-    QString fileFilter() const;
+    QByteArray imageAsByteArray() const override;
+    void setImageAsByteArray(QByteArray image) override;
+    QString fileFilter() const override;
 
 protected:
-    BaseDesignIntf* createSameTypeItem(QObject* owner, QGraphicsItem* parent);
-    void updateItemSize(DataSourceManager* dataManager, RenderPass pass, int maxHeight);
-    bool isNeedUpdateSize(RenderPass) const;
-    bool drawDesignBorders() const { return m_picture.isNull(); }
+    BaseDesignIntf* createSameTypeItem(QObject* owner, QGraphicsItem* parent) override;
+    void updateItemSize(DataSourceManager* dataManager, RenderPass pass, int maxHeight) override;
+    bool isNeedUpdateSize(RenderPass) const override;
+    bool drawDesignBorders() const override { return m_picture.isNull(); }
     void loadPictureFromVariant(QVariant& data);
-    void preparePopUpMenu(QMenu& menu);
-    void processPopUpAction(QAction* action);
+    void preparePopUpMenu(QMenu& menu) override;
+    void processPopUpAction(QAction* action) override;
     QImage drawImage() const;
 
 private:

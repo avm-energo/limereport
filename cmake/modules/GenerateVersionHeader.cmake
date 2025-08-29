@@ -23,6 +23,7 @@ endif()
 
 configure_file(
   ${CMAKE_CURRENT_SOURCE_DIR}/limereport/version.h.in
-  ${CMAKE_CURRENT_BINARY_DIR}/limereport/version.h
-  @ONLY)
+#  ${CMAKE_CURRENT_BINARY_DIR}/limereport/version.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/limereport/version.h
+@ONLY)
 

@@ -1,0 +1,6 @@
+libavm-crypto (1.0.0) unstable; urgency=low
+
+  [+] OpenSSLEncryption class
+  [+] AESEncryption class
+
+ -- AVM-Energo <support@avmenergo.ru>  Mon, 18 Aug 2025 08:51:17 +0300

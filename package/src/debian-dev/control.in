@@ -1,0 +1,9 @@
+Source: libavm-crypto-dev
+Priority: optional
+Maintainer: AVM-Energo <support@avmenergo.ru>
+Section: devel
+
+Package: libavm-crypto-dev
+Description: Crypto lib for AVM-Energo projects development files
+Architecture: amd64
+Depends: ${shlibs:Depends}

@@ -385,7 +385,7 @@ set(GLOBAL_HEADERS
     ${PROJECT_NAME}/LRCallbackDS
     ${PROJECT_NAME}/LRDataManager
     ${PROJECT_NAME}/LRScriptManager
-    ${CMAKE_CURRENT_BINARY_DIR}/limereport/version.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/limereport/version.h
     )
 
 if (BUILD_SHARED_LIBS)

@@ -29,13 +29,10 @@
  ****************************************************************************/
 #include "lrreportdesignwidget.h"
 
-#include "dialogdesigner/lrdialogdesigner.h"
 #include "lrbasedesignintf.h"
 #include "lrreportengine_p.h"
 #include "lrsettingdialog.h"
 #include "scripteditor/lrscripteditor.h"
-#include "serializators/lrxmlreader.h"
-#include "serializators/lrxmlwriter.h"
 #include "translationeditor/translationeditor.h"
 
 #include <QApplication>
@@ -727,9 +724,10 @@ void ReportDesignWidget::initThemeIfExist(const QString& themeName, const QStrin
 {
     QFile theme(path);
     if (theme.exists()) {
-        theme.open(QIODevice::ReadOnly);
-        QString styleSheet = theme.readAll();
-        m_themes.insert(themeName, styleSheet);
+        if (theme.open(QIODevice::ReadOnly)) {
+            QString styleSheet = theme.readAll();
+            m_themes.insert(themeName, styleSheet);
+        }
     }
 }
 

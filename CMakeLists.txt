@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(limereport VERSION 1.7.18 LANGUAGES CXX)
+project(limereport VERSION 1.7.19 LANGUAGES CXX)
 
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules" "${CMAKE_MODULE_PATH}")
 include(GenerateVersionHeader)
@@ -11,7 +11,7 @@ option(LIMEREPORT_DEMO "Build LimeReport demos" OFF)
 option(ENABLE_DIALOG_DESIGNER "Enable dialog designer" OFF)
 option(HAVE_UI_LOADER "Enable ui loader" OFF)
 
-find_package(QT NAMES Qt6 Qt5)
+find_package(QT NAMES Qt6)
 
 if (ENABLE_DIALOG_DESIGNER AND NOT HAVE_UI_LOADER)
     message(FATAL_ERROR "You need to enable HAVE_UI_LOADER")

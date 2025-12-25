@@ -1,7 +1,7 @@
 #include "../limereport/version.h"
 
-#include <QApplication>
 #include <QCommandLineParser>
+#include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
@@ -17,8 +17,8 @@
 
 int main(int argc, char* argv[])
 {
-    QApplication a(argc, argv);
-    QApplication::setApplicationVersion(LIMEREPORT_VERSION_STR);
+    QCoreApplication a(argc, argv);
+    QCoreApplication::setApplicationVersion(LIMEREPORT_VERSION_STR);
     QStringList vars;
 
 #if QT_VERSION > 0x050200
@@ -80,9 +80,9 @@ int main(int argc, char* argv[])
     //    QFile out;
     //    out.open(stdout, QFile::WriteOnly);
     //    in.open(QIODevice::ReadOnly);
-    //#ifdef _WIN32
+    // #ifdef _WIN32
     //    _setmode(fileno(stdout),O_BINARY);
-    //#endif
+    // #endif
     //    QByteArray buffer = in.readAll();
     //    fwrite(buffer,1,buffer.size(),stdout);
     //    in.close();

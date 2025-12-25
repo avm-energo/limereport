@@ -16,5 +16,5 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::PrintSupport
     Qt${QT_VERSION_MAJOR}::Qml
-    limereport-qt${QT_VERSION_MAJOR}
+    limereport
 )

@@ -1,9 +1,9 @@
-Source: libavm-crypto-dev
+Source: avm-limereport-dev
 Priority: optional
 Maintainer: AVM-Energo <support@avmenergo.ru>
-Section: devel
+Section: misc
 
-Package: libavm-crypto-dev
-Description: Crypto lib for AVM-Energo projects development files
+Package: avm-limereport-dev
+Description: Limereport for AVM-Energo projects development files
 Architecture: amd64
 Depends: ${shlibs:Depends}

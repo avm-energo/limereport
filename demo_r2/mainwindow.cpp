@@ -1,5 +1,5 @@
 #include "mainwindow.h"
-#include "ui_mainwindow.h"
+#include "ui_mainwindow2.h"
 
 #include <QDebug>
 #include <QDir>
@@ -107,7 +107,7 @@ void MainWindow::slotScalePercentChanged(int percent)
 
 void MainWindow::scaleComboboxChanged(QString text)
 {
-    m_preview->setScalePercent(text.remove(text.count() - 1, 1).toInt());
+    m_preview->setScalePercent(text.remove(text.size() - 1, 1).toInt());
 }
 
 void MainWindow::slotPagesSet(int pagesCount)

@@ -8,7 +8,7 @@ set(PROJECT_SOURCES
         main.cpp
         mainwindow.cpp
         mainwindow.h
-        mainwindow.ui
+        mainwindow2.ui
         demo_r2.qrc
 )
 

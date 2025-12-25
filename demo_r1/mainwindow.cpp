@@ -28,7 +28,7 @@
  *   GNU General Public License for more details.                          *
  ****************************************************************************/
 #include "mainwindow.h"
-#include "ui_mainwindow.h"
+#include "ui_mainwindow1.h"
 
 #include <QDebug>
 #include <QFileDialog>
